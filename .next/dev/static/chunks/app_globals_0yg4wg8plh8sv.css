@@ -16,10 +16,16 @@
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
     --color-red-700: #bf000f;
+    --color-green-800: #016630;
+    --color-slate-300: #cad5e2;
     --color-slate-500: #62748e;
+    --color-slate-600: #45556c;
     --color-white: #fff;
     --spacing: .25rem;
     --container-sm: 24rem;
+    --container-xl: 36rem;
+    --text-xs: .75rem;
+    --text-xs--line-height: calc(1 / .75);
     --text-sm: .875rem;
     --text-sm--line-height: calc(1.25 / .875);
     --text-xl: 1.25rem;
@@ -35,7 +41,10 @@
   @supports (color: lab(0% 0 0)) {
     :root, :host {
       --color-red-700: lab(40.4273% 67.2623 53.7441);
+      --color-green-800: lab(37.4616% -36.7971 22.9692);
+      --color-slate-300: lab(84.7652% -1.94535 -7.93337);
       --color-slate-500: lab(48.0876% -2.03595 -16.5814);
+      --color-slate-600: lab(35.5623% -1.74978 -15.4316);
     }
   }
 }
@@ -317,6 +326,10 @@
     display: grid;
   }
 
+  .table {
+    display: table;
+  }
+
   .min-h-screen {
     min-height: 100vh;
   }
@@ -373,6 +386,10 @@
     align-self: center;
   }
 
+  .justify-self-start {
+    justify-self: flex-start;
+  }
+
   .overflow-x-auto {
     overflow-x: auto;
   }
@@ -405,6 +422,14 @@
     padding: calc(var(--spacing) * 8);
   }
 
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+
   .text-2xl {
     font-size: var(--text-2xl);
     line-height: var(--tw-leading, var(--text-2xl--line-height));
@@ -420,6 +445,11 @@
     line-height: var(--tw-leading, var(--text-xl--line-height));
   }
 
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+
   .font-bold {
     --tw-font-weight: var(--font-weight-bold);
     font-weight: var(--font-weight-bold);
@@ -430,12 +460,28 @@
     font-weight: var(--font-weight-semibold);
   }
 
+  .break-all {
+    word-break: break-all;
+  }
+
+  .text-green-800 {
+    color: var(--color-green-800);
+  }
+
   .text-red-700 {
     color: var(--color-red-700);
   }
 
+  .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+
   .text-slate-500 {
     color: var(--color-slate-500);
+  }
+
+  .text-slate-600 {
+    color: var(--color-slate-600);
   }
 
   .text-white {
@@ -459,6 +505,10 @@
 
     .md\:w-52 {
       width: calc(var(--spacing) * 52);
+    }
+
+    .md\:max-w-xl {
+      max-width: var(--container-xl);
     }
 
     .md\:grid-cols-3 {
